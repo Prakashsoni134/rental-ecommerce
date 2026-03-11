@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="aman.css">
+    <title>Booking Page</title>
+    <style>
+        /* Existing styles... */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .left-side {
+            width: 40%;
+            padding: 20px;
+        }
+
+        .left-side img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .price-details {
+            margin-top: 20px;
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .price-details h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .price-details p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .price-details .total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #e96a23;
+        }
+
+        .right-side {
+            width: 55%;
+            padding: 20px;
+        }
+
+        button {
+            border-radius: 10px;
+            background-color: orange;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        /* Popup styles */
+        .popup {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .popup h2 {
+            margin: 0 0 15px;
+            color: #333;
+        }
+
+        .popup button {
+            background-color: #28a745; /* Green */
+            margin-top: 10px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .rating {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <p style="color: rgb(235, 105, 35);">1. Enter a new booking address</p>
+    
+    <div class="container">
+        
+        <div class="left-side">
+            <img src="https://media.istockphoto.com/id/478958731/photo/tractor.jpg?s=612x612&w=0&k=20&c=alIX_9z1e_zlsZ7LkvOAznD_bpfmnonETzSqRcEcupM=" alt="Booking Item">
+            <div class="price-details">
+                <h3>Price Breakdown</h3>
+                <p>Price: ₹1,000</p>
+                <p>60% discount on first order</p>
+                <p class="total">Total Booking Price: ₹600</p>
+                <p class="total">Cash on Booking: ₹700</p>
+            </div>
+        </div>
+
+        <div class="right-side">
+          <h1>book now</h1>
+            <div class="b">
+                <h3>Save time. Auto-fill your current location <button style="margin-left: 80px;">Autofill</button></h3>
+            </div>
+            <div class="c">
+                <label for="country">Country/Region<br></label>
+                <select id="country" style="width: 500px;">
+                    <optgroup label="Asia">
+                        <option value="india">India</option>
+                        <option value="china">China</option>
+                        <option value="japan">Japan</option>
+                    </optgroup>
+                    <optgroup label="Europe">
+                        <option value="germany">Germany</option>
+                        <option value="france">France</option>
+                        <option value="italy">Italy</option>
+                    </optgroup>
+                    <optgroup label="Africa">
+                        <option value="kenya">Kenya</option>
+                        <option value="nigeria">Nigeria</option>
+                        <option value="south-africa">South Africa</option>
+                    </optgroup>
+                </select>
+
+                <div class="e">
+                    <p>Full name (First and last name)</p>
+                    <input type="text" id="fullName" style="width: 500px;">
+                    <p>Mobile number</p>
+                    <input type="text" id="mobileNumber" style="width: 500px;">
+                    <p>Pin code</p>
+                    <input type="text" id="pinCode" style="width: 500px;">
+                    <p>Area</p>
+                    <input type="text" id="area" style="width: 500px;">
+                    <p>Landmark</p>
+                    <input type="text" id="landmark" style="width: 500px;">
+
+                    <p>Town/City</p>
+                    <input type="text" id="townCity" style="width: 240px;" placeholder="Town/City">
+                    
+                    <label for="cout" style="margin-left: 20px;">State</label>
+                    <select id="cout" style="width: 220px;">
+                        <optgroup label="Asia">
+                            <option value="uttar-pradesh">Uttar Pradesh</option>
+                            <option value="madhya-pradesh">Madhya Pradesh</option>
+                            <option value="japan">Japan</option>
+                        </optgroup>
+                        <optgroup label="Europe">
+                            <option value="germany">Germany</option>
+                            <option value="france">France</option>
+                            <option value="italy">Italy</option>
+                        </optgroup>
+                        <optgroup label="Africa">
+                            <option value="kenya">Kenya</option>
+                            <option value="nigeria">Nigeria</option>
+                            <option value="south-africa">South Africa</option>
+                        </optgroup>
+                    </select>
+
+                    <p><input type="checkbox" id="defaultAddress"> <label for="defaultAddress">Make this my default address</label></p>
+
+                    <p>Select Payment Method:</p>
+                    <select id="paymentMethod">
+                        <option value="cash">Cash on Delivery</option>
+                        <option value="current">Current Payment</option>
+                    </select>
+
+                    <button onclick="showPaymentPopup()">submit</button>
+
+                    <!-- Rating Section -->
+                    <div class="rating">
+                        <p>Rate Your Experience:</p>
+                        <select id="rating">
+                            <option value="">Select Rating</option>
+                            <option value="1">1 Star</option>
+                            <option value="2">2 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="5">5 Stars</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for popups -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Payment popup -->
+    <div class="popup" id="paymentPopup">
+        <h2>Payment Confirmation</h2>
+        <p>Please confirm your booking of ₹600. Click "Confirm" to proceed.</p>
+        <button onclick="confirmPayment()">Confirm</button>
+        <button onclick="closePopup('paymentPopup')">Cancel</button>
+    </div>
+
+    <!-- Welcome popup -->
+    <div class="popup" id="welcomePopup">
+        <h2>Welcome!</h2>
+        <p>Your booking has been successfully confirmed!</p>
+        <button onclick="closePopup('welcomePopup')">Close</button>
+    </div>
+
+<script>
+function showPaymentPopup() {
+    const inputs = document.querySelectorAll('.right-side input');
+    let isFilled = true;
+
+    // Check if all inputs are filled
+    inputs.forEach(input => {
+        if (!input.value) {
+            isFilled = false;
+        }
+    });
+
+    if (isFilled) {
+        document.getElementById('overlay').style.display = 'block'; // Show overlay
+        document.getElementById('paymentPopup').style.display = 'block'; // Show payment popup
+    } else {
+        alert("Please fill in all fields before submitting.");
+    }
+}
+
+function confirmPayment() {
+    // Save booking information to localStorage
+    const bookingDetails = {
+        fullName: document.getElementById('fullName').value,
+        mobileNumber: document.getElementById('mobileNumber').value,
+        pinCode: document.getElementById('pinCode').value,
+        area: document.getElementById('area').value,
+        landmark: document.getElementById('landmark').value,
+        townCity: document.getElementById('townCity').value,
+        state: document.getElementById('cout').value,
+        paymentMethod: document.getElementById('paymentMethod').value,
+        rating: document.getElementById('rating').value,
+    };
+
+    localStorage.setItem('bookingDetails', JSON.stringify(bookingDetails));
+
+    // Close the payment popup and show the welcome popup
+    closePopup('paymentPopup');
+    document.getElementById('overlay').style.display = 'block'; // Show overlay
+    document.getElementById('welcomePopup').style.display = 'block'; // Show welcome popup
+
+    // Redirect to raja.html after a short delay
+    setTimeout(() => {
+        window.location.href = 'C:\Users\aman0\OneDrive\Desktop\working\working\raja.html'; // Redirect to the rating status page
+    }, 2000); // 2-second delay before redirecting
+}
+
+function closePopup(popupId) {
+    document.getElementById('overlay').style.display = 'none'; // Hide overlay
+    document.getElementById(popupId).style.display = 'none'; // Hide specific popup
+}
+</script>
+
+</body>
+</html>

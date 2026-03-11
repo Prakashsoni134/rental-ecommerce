@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .booking-details {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .booking-details h2 {
+            color: #e96a23;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-details">
+        <h2>Your Booking Details</h2>
+        <div id="details"></div>
+    </div>
+
+    <script>
+        // Retrieve booking details from localStorage
+        const bookingDetails = JSON.parse(localStorage.getItem('bookingDetails'));
+
+        if (bookingDetails) {
+            const detailsDiv = document.getElementById('details');
+            detailsDiv.innerHTML = `
+                <p><strong>Full Name:</strong> ${bookingDetails.fullName}</p>
+                <p><strong>Mobile Number:</strong> ${bookingDetails.mobileNumber}</p>
+                <p><strong>Pin Code:</strong> ${bookingDetails.pinCode}</p>
+                <p><strong>Area:</strong> ${bookingDetails.area}</p>
+                <p><strong>Landmark:</strong> ${bookingDetails.landmark}</p>
+                <p><strong>Town/City:</strong> ${bookingDetails.townCity}</p>
+                <p><strong>State:</strong> ${bookingDetails.state}</p>
+            `;
+        } else {
+            document.getElementById('details').innerHTML = '<p>No booking details found.</p>';
+        }
+    </script>
+</body>
+</html>

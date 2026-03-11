@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers - AgroFleet</title>
+    <link rel="stylesheet" href="offer.css">
+</head>
+<body>
+    <style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+}
+
+.offers-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.offer-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 10px;
+    padding: 15px;
+    width: 200px; /* Adjust width as needed */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.offer-card:hover {
+    transform: scale(1.05);
+}
+
+.offer-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.offer-description {
+    font-size: 14px;
+    color: #666;
+}
+
+.offer-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.add-offer {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.add-offer:hover {
+    background-color: #218838;
+}
+
+/* Popup styles */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+    </style>
+
+    <div class="container">
+        <h1>Special Offers</h1>
+        <div class="offers-list" id="offersList">
+            <!-- Existing Offers -->
+            <div class="offer-card">
+                <img src="https://media.sandhills.com/img.axd?id=5192319423&wid=&rwl=False&p=&ext=&w=700&h=700&t=&lp=15&c=True&wt=False&sz=Max&rt=0&checksum=ZSkiR7BvvOyRr5rjQMnQ8SBuk67nn7ET" alt="Tractor" class="offer-image">
+                <div class="offer-title">Rate Shortage!</div>
+                <div class="offer-description">Get ₹500 off on your first tractor booking.</div>
+            </div>
+            <div class="offer-card">
+                <img src="https://media.sandhills.com/img.axd?id=5192319423&wid=&rwl=False&p=&ext=&w=700&h=700&t=&lp=15&c=True&wt=False&sz=Max&rt=0&checksum=ZSkiR7BvvOyRr5rjQMnQ8SBuk67nn7ET" alt="Tractor" class="offer-image">
+                <div class="offer-title">Limited Time Offer!</div>
+                <div class="offer-description">Book any vehicle and get 20% off for the first week!</div>
+            </div>
+            <div class="offer-card">
+                <img src="https://media.sandhills.com/img.axd?id=5192319423&wid=&rwl=False&p=&ext=&w=700&h=700&t=&lp=15&c=True&wt=False&sz=Max&rt=0&checksum=ZSkiR7BvvOyRr5rjQMnQ8SBuk67nn7ET" alt="Tractor" class="offer-image">
+                <div class="offer-title">Low Price Guarantee</div>
+                <div class="offer-description">We promise the lowest rates in the market or your money back!</div>
+            </div>
+            <div class="offer-card">
+                <img src="https://media.sandhills.com/img.axd?id=5192319423&wid=&rwl=False&p=&ext=&w=700&h=700&t=&lp=15&c=True&wt=False&sz=Max&rt=0&checksum=ZSkiR7BvvOyRr5rjQMnQ8SBuk67nn7ET" alt="Tractor" class="offer-image">
+                <div class="offer-title">Seasonal Discount</div>
+                <div class="offer-description">Get ₹1000 off on bookings during the harvest season!</div>
+            </div>
+            <div class="offer-card">
+                <img src="https://media.sandhills.com/img.axd?id=5192319423&wid=&rwl=False&p=&ext=&w=700&h=700&t=&lp=15&c=True&wt=False&sz=Max&rt=0&checksum=ZSkiR7BvvOyRr5rjQMnQ8SBuk67nn7ET" alt="Tractor" class="offer-image">
+                <div class="offer-title">Referral Bonus</div>
+                <div class="offer-description">Refer a friend and get ₹300 for each successful booking!</div>
+            </div>
+        </div>
+        <button class="add-offer" onclick="showAddOfferPopup()">Add New Offer</button>
+    </div>
+
+    <!-- Overlay for popups -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Add Offer popup -->
+    <div class="popup" id="addOfferPopup">
+        <h2>Add New Offer</h2>
+        <label for="offerTitle">Offer Title:</label>
+        <input type="text" id="offerTitle" placeholder="Enter offer title" required>
+        <label for="offerDescription">Description:</label>
+        <textarea id="offerDescription" placeholder="Enter offer description" required></textarea>
+        <button onclick="addOffer()">Submit Offer</button>
+        <button onclick="closePopup()">Cancel</button>
+    </div>
+
+    <script src="offers.js"></script>
+</body>
+</html>

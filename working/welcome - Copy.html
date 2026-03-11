@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to AgroFleet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f3f4f6;
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+h1 {
+    color: #e96a23;
+    font-size: 2.5em;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    background-color: #e96a23;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #d55a1f;
+}
+
+/* Popup styles */
+.popup {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 2px solid #e96a23;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+/* Animation for popup */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+</style>
+    <div class="container">
+        <h1>Welcome to AgroFleet!</h1>
+        <button id="welcomeButton"> Welcome</button>
+    </div>
+
+    <!-- Overlay for popups -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Welcome popup -->
+    <div class="popup" id="welcomePopup">
+        <h2>Welcome, User!</h2>
+        <p>Thank you for visiting AgroFleet. We are delighted to have you here!</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+
+document.getElementById("welcomeButton").onclick = function() {
+    showPopup();
+};
+
+function showPopup() {
+    document.getElementById("overlay").style.display = "block"; // Show overlay
+    document.getElementById("welcomePopup").style.display = "block"; // Show popup
+}
+
+function closePopup() {
+    document.getElementById("overlay").style.display = "none"; // Hide overlay
+    document.getElementById("welcomePopup").style.display = "none"; // Hide popup
+}
+
+</script>
+</html>

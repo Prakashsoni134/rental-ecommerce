@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Rating</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        .rating {
+            font-size: 24px;
+            color: gold;
+        }
+        h1 {
+            color: #e96a23;
+        }
+        .details {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Your Booking Details</h1>
+<div class="details">
+    <p><strong>Serial Number:</strong> <span id="serialNumber"></span></p>
+    <p><strong>Current Time:</strong> <span id="currentTime"></span></p>
+    <p><strong>Rating:</strong> <span class="rating" id="rating"></span></p>
+</div>
+
+<script>
+    // Retrieve booking details from localStorage
+    const bookingDetails = JSON.parse(localStorage.getItem('bookingDetails'));
+
+    if (bookingDetails) {
+        // Display the serial number (could be a unique identifier or just an incrementing number)
+        const serialNumber = bookingDetails.serialNumber || 'N/A';
+        document.getElementById('serialNumber').innerText = serialNumber;
+
+        // Display the current time
+        const currentTime = bookingDetails.currentTime || new Date().toLocaleString();
+        document.getElementById('currentTime').innerText = currentTime;
+
+        // Display the rating as stars
+        const rating = bookingDetails.rating;
+        let starRating = '';
+
+        for (let i = 1; i <= 5; i++) {
+            if (i <= rating) {
+                starRating += '★'; // Filled star
+            } else {
+                starRating += '☆'; // Empty star
+            }
+        }
+        document.getElementById('rating').innerHTML = starRating; // Display stars
+    } else {
+        document.body.innerHTML = '<p>No booking details found.</p>';
+    }
+</script>
+
+</body>
+</html>
